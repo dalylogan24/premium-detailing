@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { applyCarMaterials } from "@/lib/carMaterials";
 import { damp, dampAngle, MOTION } from "@/lib/motion";
+import { useIsMobile } from "@/lib/useIsMobile";
 
 const MODEL_PATH = "/models/ferrari.glb";
 
@@ -21,6 +22,7 @@ const WHEEL_NAMES = ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"];
 
 export default function CarModel({ progressRef, dirty = false, animate = true }: CarModelProps) {
   const { scene } = useGLTF(MODEL_PATH);
+  const isMobile = useIsMobile();
   const groupRef = useRef<THREE.Group>(null);
   const innerRef = useRef<THREE.Group>(null);
   const wheelsRef = useRef<THREE.Object3D[]>([]);
@@ -28,9 +30,9 @@ export default function CarModel({ progressRef, dirty = false, animate = true }:
 
   const cloned = useMemo(() => {
     const clone = scene.clone(true);
-    applyCarMaterials(clone, { dirty });
+    applyCarMaterials(clone, { dirty, cheap: isMobile });
     return clone;
-  }, [scene, dirty]);
+  }, [scene, dirty, isMobile]);
 
   useEffect(() => {
     const box = new THREE.Box3().setFromObject(cloned);

@@ -234,10 +234,17 @@ function getSwirlTexture(): THREE.CanvasTexture {
 export function buildCarMaterial(
   materialName: string,
   nodeName: string,
-  opts: { dirty?: boolean } = {}
+  opts: { dirty?: boolean; cheap?: boolean } = {}
 ): THREE.MeshPhysicalMaterial {
   let spec = resolveSpec(materialName, nodeName) ?? {};
   if (opts.dirty) spec = dirtyTransform(spec);
+
+  // `transmission` triggers three.js's refraction render pass (an extra
+  // render-to-texture of the scene per transmissive material) — one of the
+  // single most expensive PBR features on mobile GPUs. Swap it for plain
+  // alpha transparency there instead; visually very close for small glass
+  // panes, at a fraction of the cost.
+  const useTransmission = (spec.transmission ?? 0) > 0 && !opts.cheap;
 
   const mat = new THREE.MeshPhysicalMaterial({
     color: spec.color ? new THREE.Color(...spec.color) : new THREE.Color(0.06, 0.06, 0.065),
@@ -245,12 +252,17 @@ export function buildCarMaterial(
     roughness: spec.roughness ?? 0.5,
     clearcoat: spec.clearcoat ?? 0,
     clearcoatRoughness: spec.clearcoatRoughness ?? 0.1,
-    transmission: spec.transmission ?? 0,
-    thickness: spec.thickness ?? 0,
+    transmission: useTransmission ? spec.transmission : 0,
+    thickness: useTransmission ? spec.thickness ?? 0 : 0,
     ior: spec.ior ?? 1.5,
     envMapIntensity: spec.envMapIntensity ?? 1,
     sheen: spec.sheen ?? 0,
   });
+
+  if ((spec.transmission ?? 0) > 0 && !useTransmission) {
+    mat.transparent = true;
+    mat.opacity = 0.6;
+  }
 
   if (spec.sheenColor) {
     mat.sheenColor = new THREE.Color(...spec.sheenColor);
@@ -269,7 +281,10 @@ export function buildCarMaterial(
   return mat;
 }
 
-export function applyCarMaterials(root: THREE.Object3D, opts: { dirty?: boolean } = {}) {
+export function applyCarMaterials(
+  root: THREE.Object3D,
+  opts: { dirty?: boolean; cheap?: boolean } = {}
+) {
   root.traverse((child) => {
     if (!(child instanceof THREE.Mesh)) return;
     child.castShadow = true;

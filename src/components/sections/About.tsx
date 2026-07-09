@@ -8,7 +8,7 @@ export default function About() {
       <div className="grid gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">
         <div>
           <Reveal as="p" className="mb-5 text-xs tracking-[0.4em] text-gold-1 uppercase">
-            About the Atelier
+            About the Shop
           </Reveal>
           <Reveal as="h2" className="font-display text-4xl leading-tight tracking-tight text-ivory sm:text-5xl">
             A workshop built for owners who notice{" "}
@@ -19,7 +19,7 @@ export default function About() {
               Obsidian began as a single-bay studio for owners who felt every
               other detail shop treated their car like a commodity. Over a
               decade later, the philosophy hasn&rsquo;t changed — every vehicle
-              that enters the atelier is documented, studied, and corrected
+              that enters the shop is documented, studied, and corrected
               with the same rigor as a concours restoration.
             </p>
             <p>

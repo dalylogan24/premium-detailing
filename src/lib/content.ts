@@ -1,9 +1,9 @@
 export const brand = {
   name: "OBSIDIAN",
-  full: "Obsidian Auto Atelier",
+  full: "Obsidian Auto Detailing",
   tagline: "Precision, perfected in the dark.",
   phone: "(415) 555-0142",
-  email: "atelier@obsidian-auto.com",
+  email: "shop@obsidian-auto.com",
   address: "1180 Folsom Street, San Francisco, CA",
   hours: "Tue – Sat, 9:00 – 18:00",
   instagram: "@obsidian.auto",
@@ -123,7 +123,7 @@ export const packages = [
   {
     name: "Bespoke",
     price: "From $3,200",
-    description: "The full atelier experience for the discerning owner.",
+    description: "The full detailing experience for the discerning owner.",
     features: [
       "Everything in Signature",
       "Full-body Paint Protection Film",

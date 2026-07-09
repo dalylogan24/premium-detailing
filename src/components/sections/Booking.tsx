@@ -33,7 +33,7 @@ export default function Booking() {
               </div>
               <h3 className="font-display text-2xl text-ivory">Request received.</h3>
               <p className="max-w-sm text-ivory-dim">
-                Thank you — a member of the atelier will reach out shortly to
+                Thank you — a member of our team will reach out shortly to
                 confirm your appointment.
               </p>
             </div>

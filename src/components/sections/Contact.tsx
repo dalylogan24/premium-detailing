@@ -17,7 +17,7 @@ export default function Contact() {
             Contact
           </Reveal>
           <Reveal as="h2" className="font-display text-4xl leading-tight tracking-tight text-ivory sm:text-5xl">
-            Visit the <span className="italic gold-text">atelier.</span>
+            Visit the <span className="italic gold-text">shop.</span>
           </Reveal>
 
           <Reveal delay={0.1} className="mt-10 divide-y divide-line border-y border-line">

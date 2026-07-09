@@ -94,7 +94,7 @@ export default function Experience() {
             <span className="italic gold-text">perfected in the dark.</span>
           </h1>
           <p className="mt-7 max-w-md text-sm text-ivory-dim sm:text-base">
-            A private automotive atelier for ceramic coating, paint correction,
+            A private automotive detailer for ceramic coating, paint correction,
             and full-spectrum vehicle care.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4 pointer-events-auto">
@@ -210,7 +210,7 @@ export default function Experience() {
           className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center opacity-0"
         >
           <h2 className="font-display text-3xl italic text-ivory sm:text-4xl">
-            Step inside the atelier.
+            Step inside the shop.
           </h2>
           <p className="mt-3 text-ivory-dim">Scroll to continue</p>
         </div>

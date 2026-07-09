@@ -11,6 +11,7 @@ import { EffectComposer, Bloom, Vignette, Noise } from "@react-three/postprocess
 import * as THREE from "three";
 import CarModel from "./CarModel";
 import CameraRig from "./CameraRig";
+import { useIsMobile } from "@/lib/useIsMobile";
 
 export default function Scene({
   progressRef,
@@ -18,13 +19,14 @@ export default function Scene({
   progressRef: React.RefObject<number>;
 }) {
   const keyLight = useRef(null);
+  const isMobile = useIsMobile();
 
   return (
     <Canvas
-      shadows
-      dpr={[1, 1.6]}
+      shadows={!isMobile}
+      dpr={isMobile ? [1, 1.5] : [1, 1.6]}
       gl={{
-        antialias: true,
+        antialias: !isMobile,
         powerPreference: "high-performance",
         toneMapping: THREE.ACESFilmicToneMapping,
         toneMappingExposure: 0.72,
@@ -41,9 +43,9 @@ export default function Scene({
         position={[3, 4, 2]}
         intensity={0.5}
         color="#f2e9d8"
-        castShadow
-        shadow-mapSize={[1024, 1024]}
-        shadow-radius={4}
+        castShadow={!isMobile}
+        shadow-mapSize={isMobile ? [512, 512] : [1024, 1024]}
+        shadow-radius={isMobile ? 2 : 4}
       />
       <directionalLight position={[-3, 1.2, 3]} intensity={0.18} color="#dbe4f5" />
       <directionalLight position={[-2.5, 3.5, -4.5]} intensity={0.32} color="#b9c8ff" />
@@ -58,11 +60,11 @@ export default function Scene({
           scale={9}
           blur={2.4}
           far={2}
-          resolution={512}
+          resolution={isMobile ? 256 : 512}
           color="#000000"
         />
         <Sparkles
-          count={60}
+          count={isMobile ? 24 : 60}
           scale={[6, 2.5, 6]}
           size={1.4}
           speed={0.18}
@@ -80,7 +82,7 @@ export default function Scene({
           luminanceSmoothing={0.12}
         />
         <Vignette eskil={false} offset={0.25} darkness={0.75} />
-        <Noise opacity={0.015} />
+        {!isMobile && <Noise opacity={0.015} />}
       </EffectComposer>
     </Canvas>
   );

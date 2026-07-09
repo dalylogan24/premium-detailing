@@ -39,7 +39,7 @@ export default function Preloader() {
         />
       </div>
       <p className="mt-4 text-[10px] tracking-[0.3em] text-ivory-dim uppercase">
-        Entering the atelier
+        Entering the shop
       </p>
     </div>
   );

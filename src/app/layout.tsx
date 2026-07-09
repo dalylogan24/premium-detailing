@@ -22,9 +22,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "OBSIDIAN — Automotive Detailing Atelier",
+  title: "OBSIDIAN — Premium Automotive Detailing",
   description:
-    "OBSIDIAN is a private automotive detailing atelier for ceramic coating, paint correction, PPF, and full-spectrum vehicle care. Precision, perfected in the dark.",
+    "OBSIDIAN is a private automotive detailer for ceramic coating, paint correction, PPF, and full-spectrum vehicle care. Precision, perfected in the dark.",
 };
 
 export default function RootLayout({
