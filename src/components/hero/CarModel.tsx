@@ -5,6 +5,7 @@ import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { applyCarMaterials } from "@/lib/carMaterials";
+import { damp, dampAngle, MOTION } from "@/lib/motion";
 
 const MODEL_PATH = "/models/ferrari.glb";
 
@@ -59,22 +60,39 @@ export default function CarModel({ progressRef, dirty = false, animate = true }:
   }, [cloned]);
 
   const idle = useRef(0);
+  const smoothProgress = useRef(0);
 
-  useFrame((_, delta) => {
+  useFrame((_, rawDelta) => {
     if (!animate) return;
+    // clamp so a stalled/hitched frame can't cause a visible snap
+    const delta = Math.min(rawDelta, 1 / 30);
     idle.current += delta * 0.08;
-    const p = progressRef.current ?? 0;
-    const dProgress = p - lastProgress.current;
-    lastProgress.current = p;
+
+    // same damping rate/formula as the camera's scroll smoothing, so the
+    // car and the camera shooting it always move with matching weight.
+    smoothProgress.current = damp(
+      smoothProgress.current,
+      progressRef.current ?? 0,
+      MOTION.scrollSmoothRate,
+      delta
+    );
+    const dProgress = smoothProgress.current - lastProgress.current;
+    lastProgress.current = smoothProgress.current;
 
     if (groupRef.current) {
-      groupRef.current.rotation.y = Math.sin(idle.current) * 0.04 + p * 1.15;
+      const targetRotationY = Math.sin(idle.current) * 0.04 + smoothProgress.current * 1.15;
+      groupRef.current.rotation.y = dampAngle(
+        groupRef.current.rotation.y,
+        targetRotationY,
+        MOTION.carRotationRate,
+        delta
+      );
       groupRef.current.position.y = Math.sin(idle.current * 1.3) * 0.012;
     }
 
-    const spin = delta * 0.6 + dProgress * 18;
+    const targetSpin = delta * 0.6 + dProgress * 18;
     wheelsRef.current.forEach((w) => {
-      w.rotation.x -= spin;
+      w.rotation.x -= targetSpin;
     });
   });
 

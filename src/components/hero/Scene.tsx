@@ -75,9 +75,9 @@ export default function Scene({
 
       <EffectComposer multisampling={0}>
         <Bloom
-          intensity={0.16}
-          luminanceThreshold={0.96}
-          luminanceSmoothing={0.1}
+          intensity={0.11}
+          luminanceThreshold={0.97}
+          luminanceSmoothing={0.12}
         />
         <Vignette eskil={false} offset={0.25} darkness={0.75} />
         <Noise opacity={0.015} />

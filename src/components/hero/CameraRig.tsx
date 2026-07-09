@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { damp, dampVector3, MOTION } from "@/lib/motion";
 
 type Keyframe = {
   p: number;
@@ -61,26 +62,55 @@ export default function CameraRig({
 }) {
   const { camera } = useThree();
   const perspCamera = camera as THREE.PerspectiveCamera;
+
+  // smoothed scalar scroll progress — removes any raw scroll-event noise
+  // *before* it ever reaches a transform.
+  const smoothProgress = useRef(0);
+
+  // the camera's actual, physically-damped position/look — this is the
+  // "dolly" that eases toward wherever the smoothed progress points it.
   const current = useRef(new THREE.Vector3());
   const currentLook = useRef(new THREE.Vector3());
   const initialized = useRef(false);
 
-  useFrame((_, delta) => {
-    const p = progressRef.current ?? 0;
-    const { pos, look, fov } = sample(p);
+  const clock = useRef(0);
+  const renderPos = useRef(new THREE.Vector3());
+
+  useFrame((_, rawDelta) => {
+    // clamp delta so a tabbed-out/hitched frame can't cause a big snap
+    const delta = Math.min(rawDelta, 1 / 30);
+    clock.current += delta;
+
+    smoothProgress.current = damp(
+      smoothProgress.current,
+      progressRef.current ?? 0,
+      MOTION.scrollSmoothRate,
+      delta
+    );
+
+    const { pos, look, fov } = sample(smoothProgress.current);
 
     if (!initialized.current) {
       current.current.copy(pos);
       currentLook.current.copy(look);
+      perspCamera.fov = fov;
       initialized.current = true;
     }
 
-    const lerpFactor = 1 - Math.pow(0.001, delta);
-    current.current.lerp(pos, lerpFactor);
-    currentLook.current.lerp(look, lerpFactor);
+    dampVector3(current.current, pos, MOTION.cameraPosRate, delta);
+    dampVector3(currentLook.current, look, MOTION.cameraLookRate, delta);
+    perspCamera.fov = damp(perspCamera.fov, fov, MOTION.cameraFovRate, delta);
 
-    perspCamera.position.copy(current.current);
-    perspCamera.fov = THREE.MathUtils.lerp(perspCamera.fov, fov, lerpFactor);
+    // subtle handheld-cinema-dolly float — tiny, slow, and per-axis so it
+    // never reads as a mechanical bob. Present at all times, scroll or not.
+    const t = clock.current;
+    renderPos.current.set(
+      current.current.x + Math.sin(t * 0.21) * 0.012,
+      current.current.y + Math.sin(t * 0.17 + 1.3) * 0.01,
+      current.current.z + Math.cos(t * 0.15 + 0.6) * 0.012
+    );
+
+    perspCamera.position.copy(renderPos.current);
     perspCamera.lookAt(currentLook.current);
     perspCamera.updateProjectionMatrix();
   });

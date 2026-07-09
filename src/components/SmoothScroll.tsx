@@ -12,8 +12,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t: number) => 1 - Math.pow(1 - t, 3),
+      duration: 1.3,
+      easing: (t: number) => 1 - Math.pow(1 - t, 4),
       smoothWheel: true,
       wheelMultiplier: 1,
       touchMultiplier: 1.15,

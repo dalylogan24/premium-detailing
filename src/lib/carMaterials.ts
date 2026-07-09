@@ -22,11 +22,11 @@ export type MatSpec = Partial<{
 export const MATERIAL_LIBRARY: Record<string, MatSpec> = {
   Body_Color: {
     color: [0.009, 0.009, 0.0115],
-    metalness: 0.62,
-    roughness: 0.16,
+    metalness: 0.6,
+    roughness: 0.19,
     clearcoat: 1,
-    clearcoatRoughness: 0.09,
-    envMapIntensity: 1.0,
+    clearcoatRoughness: 0.13,
+    envMapIntensity: 0.82,
   },
   _0098_DodgerBlue: {
     color: [0.018, 0.018, 0.022],
@@ -45,10 +45,10 @@ export const MATERIAL_LIBRARY: Record<string, MatSpec> = {
     envMapIntensity: 1.0,
   },
   metal_chrome: {
-    color: [0.72, 0.72, 0.74],
+    color: [0.68, 0.68, 0.7],
     metalness: 1,
-    roughness: 0.1,
-    envMapIntensity: 1.05,
+    roughness: 0.16,
+    envMapIntensity: 0.88,
   },
   metal_gray: {
     color: [0.19, 0.19, 0.21],
@@ -250,8 +250,11 @@ export function buildCarMaterial(
     ior: spec.ior ?? 1.5,
     envMapIntensity: spec.envMapIntensity ?? 1,
     sheen: spec.sheen ?? 0,
-    sheenColor: spec.sheenColor ? new THREE.Color(...spec.sheenColor) : undefined,
   });
+
+  if (spec.sheenColor) {
+    mat.sheenColor = new THREE.Color(...spec.sheenColor);
+  }
 
   if (spec.emissive) {
     mat.emissive = new THREE.Color(...spec.emissive);

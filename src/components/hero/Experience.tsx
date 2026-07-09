@@ -46,7 +46,7 @@ export default function Experience() {
       trigger: wrapper,
       start: "top top",
       end: "bottom bottom",
-      scrub: 0.4,
+      scrub: 0.6,
       onUpdate: (self) => {
         progressRef.current = self.progress;
         for (const beat of BEATS) {
