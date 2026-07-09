@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <>
       <Nav />
-      <main className="relative bg-obsidian-1">
+      <main className="relative">
         <Experience />
         <About />
         <Services />

@@ -42,6 +42,56 @@
   }
 }
 
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, 6%, 0) scale(1.15);
+  }
+}
+
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate3d(3%, 4%, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-6%, -5%, 0) scale(1);
+  }
+}
+
+@keyframes drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4%, 5%, 0) scale(1.1);
+  }
+}
+
+@keyframes pulse-a {
+  0%,
+  100% {
+    opacity: 0.14;
+  }
+  50% {
+    opacity: 0.26;
+  }
+}
+
+@keyframes pulse-b {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.05;
+  }
+}
+
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
@@ -111,6 +161,61 @@ body {
   pointer-events: none;
   opacity: 0.05;
   mix-blend-mode: overlay;
+}
+
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-blob {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform, opacity;
+  filter: blur(80px);
+}
+
+.ambient-blob-a {
+  top: -10%;
+  left: -8%;
+  width: clamp(420px, 55vw, 900px);
+  height: clamp(420px, 55vw, 900px);
+  background: radial-gradient(circle, var(--gold-0) 0%, transparent 70%);
+  animation:
+    drift-a 34s ease-in-out infinite,
+    pulse-a 12s ease-in-out infinite;
+}
+
+.ambient-blob-b {
+  top: 25%;
+  right: -12%;
+  width: clamp(380px, 60vw, 950px);
+  height: clamp(380px, 60vw, 950px);
+  background: radial-gradient(circle, var(--gold-1) 0%, transparent 70%);
+  animation:
+    drift-b 40s ease-in-out infinite,
+    pulse-b 16s ease-in-out infinite;
+}
+
+.ambient-blob-c {
+  bottom: -12%;
+  left: 15%;
+  width: clamp(360px, 50vw, 820px);
+  height: clamp(360px, 50vw, 820px);
+  background: radial-gradient(circle, #4a5578 0%, transparent 70%);
+  opacity: 0.12;
+  animation: drift-c 46s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-blob-a,
+  .ambient-blob-b,
+  .ambient-blob-c {
+    animation: none;
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {

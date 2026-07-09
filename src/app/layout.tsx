@@ -5,6 +5,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/CustomCursor";
 import Grain from "@/components/Grain";
 import Preloader from "@/components/Preloader";
+import AmbientBackground from "@/components/AmbientBackground";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -34,6 +35,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable} h-full`}>
       <body className="min-h-full bg-obsidian-1 text-ivory antialiased cursor-none">
+        <AmbientBackground />
         <Grain />
         <Preloader />
         <CustomCursor />
