@@ -82,7 +82,7 @@ export default function Scene({
           luminanceSmoothing={0.12}
         />
         <Vignette eskil={false} offset={0.25} darkness={0.75} />
-        {!isMobile && <Noise opacity={0.015} />}
+        <Noise opacity={isMobile ? 0 : 0.015} />
       </EffectComposer>
     </Canvas>
   );
